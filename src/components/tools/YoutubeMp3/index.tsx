@@ -36,8 +36,19 @@ export default function YoutubeMp3() {
       });
 
       if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error || "Failed to process audio extraction.");
+        // Vercel returns an HTML page for timeouts / platform errors, so a
+        // plain res.json() would throw a confusing parse error instead.
+        const body = await res.text();
+        let message = "";
+        try {
+          message = (JSON.parse(body) as { error?: string }).error ?? "";
+        } catch {
+          message =
+            res.status === 504
+              ? "The server timed out while converting this video. Try a shorter one."
+              : "";
+        }
+        throw new Error(message || "Failed to process audio extraction.");
       }
 
       const disposition = res.headers.get("Content-Disposition");
@@ -60,9 +71,11 @@ export default function YoutubeMp3() {
       URL.revokeObjectURL(blobUrl);
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please verify the URL and try again."
+        err instanceof TypeError
+          ? "The download was interrupted before it finished. Try a shorter video."
+          : err instanceof Error
+            ? err.message
+            : "Something went wrong. Please verify the URL and try again."
       );
     } finally {
       setIsLoading(false);

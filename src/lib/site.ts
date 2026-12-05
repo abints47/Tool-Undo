@@ -1,3 +1,27 @@
+import { NEW_TOOLS } from "./tools";
+
+/**
+ * Resolve the public base URL at build time.
+ *
+ * Priority:
+ * 1. NEXT_PUBLIC_SITE_URL — set this for a custom domain.
+ * 2. VERCEL_PROJECT_PRODUCTION_URL / VERCEL_URL — injected by Vercel, so a
+ *    deploy without extra env vars still emits correct canonical, OG and
+ *    sitemap URLs instead of hard-coded or localhost ones.
+ * 3. localhost — only used by `next dev` on your machine.
+ */
+function resolveSiteUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercel =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+  const raw = configured || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  // Accept a bare domain (`example.com`) as well as a full URL, otherwise
+  // `new URL()` in metadataBase would throw during the build.
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  // A trailing slash would produce `//path` and break absolute URLs
+  return withProtocol.replace(/\/+$/, "");
+}
+
 /**
  * Central site identity — single source of truth for SEO metadata,
  * sitemap, robots, JSON-LD and OG images.
@@ -7,10 +31,10 @@ export const SITE = {
   name: "ToolUndo",
   handle: "ToolUndo",
   // Pull from env so deployments (custom domain) don't require code changes
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://tool-undo.vercel.app",
+  url: resolveSiteUrl(),
   title: "ToolUndo — Free Browser-Based Developer Tools",
   description:
-    "A free, open-source suite of fast, privacy-first browser utilities: Image → WebP compression, custom QR code generation, CSS mesh gradients, JPG → PDF conversion and YouTube → MP3 extraction. Everything runs 100% locally — zero uploads, zero tracking.",
+    "A free, open-source suite of 25+ fast, privacy-first browser utilities: image conversion and resizing, PDF merge/split, QR codes, CSS generators, hashing, Base64, JSON formatting, text tools, unit and timestamp converters and more. Everything runs 100% locally — zero uploads, zero tracking.",
   keywords: [
     "browser-based tools",
     "developer utilities",
@@ -21,6 +45,13 @@ export const SITE = {
     "css mesh gradient generator",
     "jpg to pdf converter",
     "youtube to mp3",
+    "pdf merge",
+    "pdf split",
+    "base64 encoder",
+    "json formatter",
+    "hash generator",
+    "unit converter",
+    "text tools",
     "privacy-first tools",
     "client-side tools",
     "free online tools",
@@ -95,6 +126,14 @@ export const SITE_ROUTES: SiteRoute[] = [
     priority: 0.7,
     changeFrequency: "monthly",
   },
+  ...NEW_TOOLS.map((tool) => ({
+    path: `/tools/${tool.slug}`,
+    title: tool.title,
+    description: tool.description,
+    keywords: tool.keywords,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+  })),
 ];
 
 export const absoluteUrl = (path: string) => `${SITE.url}${path === "/" ? "" : path}`;

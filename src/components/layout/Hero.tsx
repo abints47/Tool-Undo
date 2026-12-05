@@ -50,7 +50,7 @@ export default function Hero() {
           {/* Badge */}
           <div data-aos="fade-down" data-aos-delay="100" className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange-200/60 bg-white/90 backdrop-blur-md text-sm font-medium text-orange-900 mb-8 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse shadow-xs shadow-accent" />
-            🔧 സംഗതി കൊള്ളാം, പണി പാളരുത്!
+            🔧 Built to work. Designed not to break.
           </div>
 
           {/* Heading */}
@@ -63,9 +63,9 @@ export default function Hero() {
 
           {/* Subtitle */}
           <p data-aos="fade-up" data-aos-delay="300" className="mt-6 text-base md:text-lg text-slate-600 leading-relaxed max-w-5xl">
-            വല്യ കാര്യത്തിൽ പണിതുണ്ടാക്കിയതാ! Premium browser-based utilities <br/>
-            compress images, generate QR codes, design gradient meshes.
-            Zero server, zero data sharing.<br/> ചുമ്മാ ഉപയോഗിക്കാം മച്ചാനേ!
+            Premium browser-based utilities that <br/>
+            compress images, generate QR codes, and design gradient meshes.
+            Zero servers, zero data sharing.<br/> Free to use, no account needed.
           </p>
 
           {/* CTA */}

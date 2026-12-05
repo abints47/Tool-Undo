@@ -67,7 +67,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla adds
+          cz-shortcut-listen) mutate <body> attributes before hydration. */}
+      <body suppressHydrationWarning>
       <AosProvider />
       {children}
     </body>

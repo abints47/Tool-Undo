@@ -4,7 +4,8 @@ import { Readable } from "stream";
 
 // Must run on the Node.js runtime (no edge/streaming-limits)
 export const runtime = "nodejs";
-// Give the download enough time — Vercel Hobby/Fluid compute caps at 60s
+// 60s is within the maximum duration of every Vercel plan, including Hobby
+// without Fluid compute. Streaming the audio usually finishes well inside it.
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
@@ -142,6 +143,15 @@ export async function POST(request: NextRequest) {
     const container = format.container?.replace(/^\./, "") || "m4a";
     const contentType = format.mimeType?.split(";")[0] || "audio/mp4";
 
+    // Advertise the exact byte count so a stream cut off by the function's
+    // maxDuration surfaces as a failed download in the browser instead of a
+    // silently corrupt audio file.
+    const contentLength = Number(format.contentLength);
+    const lengthHeader: Record<string, string> =
+      Number.isFinite(contentLength) && contentLength > 0
+        ? { "Content-Length": String(contentLength) }
+        : {};
+
     console.log(`[YouTube MP3] "${title}" -> ${contentType} (${(Number(format.contentLength) / 1048576).toFixed(1)} MB)`);
 
     // Step 2: Start the download stream and pipe it straight to the client.
@@ -160,6 +170,7 @@ export async function POST(request: NextRequest) {
         "Content-Type": contentType,
         "Content-Disposition": `attachment; filename="${title}.${container}"`,
         "Cache-Control": "no-store",
+        ...lengthHeader,
       },
     });
   } catch (error: unknown) {

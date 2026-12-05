@@ -51,7 +51,7 @@ const FEATURES_ROWS = [
     id: "image-to-webp",
     label: "⚙️ Image → WebP",
     title: "Shrink Image Sizes With Zero Quality Loss",
-    desc: "Convert heavy image files into lightweight WebP format right in your browser. Live side-by-side preview — scene illa, full fast!",
+    desc: "Convert heavy image files into lightweight WebP format right in your browser. Live side-by-side preview with no server round-trips.",
     checks: [
       "100% Client-side Canvas API",
       "Dynamic quality slider (5% to 100%)",
@@ -73,7 +73,7 @@ const FEATURES_ROWS = [
     id: "gradient-mesh",
     label: "🎨 CSS Mesh Gradient",
     title: "Craft Stunning Mesh Gradients in Seconds",
-    desc: "Drag interactive color points across the canvas to design modern backgrounds. Adipoli color palettes with ready-to-use CSS output.",
+    desc: "Drag interactive color points across the canvas to design modern backgrounds. Build beautiful color palettes with ready-to-use CSS output.",
     checks: [
       "Interactive drag-to-position color nodes",
       "Support for up to 10 custom color stops",
@@ -108,7 +108,7 @@ const FEATURES_ROWS = [
 const KEY_FEATURES = [
   {
     title: "100% Client-Side",
-    tagline: "Browser Only, Scene Illa!",
+    tagline: "Browser Only, Zero Servers!",
     desc: "Everything executes right inside your browser. Zero server uploads, complete privacy guaranteed.",
     svg: (
       <svg className="w-5 h-5 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -118,7 +118,7 @@ const KEY_FEATURES = [
   },
   {
     title: "Lightning Fast",
-    tagline: "Full Speed Machane!",
+    tagline: "Full Speed Ahead!",
     desc: "Zero network latency or queue wait times. Computations finish the instant you click.",
     svg: (
       <svg className="w-5 h-5 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -492,7 +492,7 @@ export default function Home() {
             {/* Stats */}
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl w-full">
               {[
-                { num: "5+", label: "Tools Available" },
+                { num: "25+", label: "Tools Available" },
                 { num: "Instant", label: "Client Performance" },
                 { num: "100%", label: "Private & Local" },
               ].map((s, i) => (

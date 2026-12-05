@@ -181,7 +181,7 @@ export default function SuggestTool({ isOpen, onClose }: SuggestToolProps) {
             <div className="space-y-1">
               <h3 className="text-base font-semibold text-zinc-900">Suggestion Received</h3>
               <p className="text-xs text-zinc-500 max-w-sm leading-relaxed">
-                Thank you! We've received your tool idea and will review it for upcoming releases.
+                Thank you! We&apos;ve received your tool idea and will review it for upcoming releases.
               </p>
             </div>
             <button

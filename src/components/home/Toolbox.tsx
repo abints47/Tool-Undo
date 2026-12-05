@@ -1,17 +1,34 @@
 "use client";
 
 import React, { useState } from "react";
-import ImageToWebp from "../tools/ImageToWebp";
-import QrGenerator from "../tools/QrGenerator";
-import GradientMesh from "../tools/GradientMesh";
-import YoutubeMp3 from "../tools/YoutubeMp3";
-import JpgToPdf from "../tools/JpgToPdf";
+import {
+  Braces,
+  Clock,
+  Code2,
+  Contrast,
+  FileImage,
+  GitCompare,
+  Hash,
+  Image as ImageIcon,
+  KeyRound,
+  Layers,
+  Palette,
+  QrCode,
+  Regex,
+  Ruler,
+  Scissors,
+  Shrink,
+  Type,
+} from "lucide-react";
 import SuggestTool from "../tools/SuggestTool";
+import ToolRenderer from "../tools/ToolRenderer";
+import { NEW_TOOLS, TOOL_CATEGORIES, type ToolCategory } from "@/lib/tools";
 
 interface ToolItem {
   id: string;
   title: string;
   desc: string;
+  category: ToolCategory;
 }
 
 /* ── Concise Toolbox cards ── */
@@ -20,27 +37,42 @@ const TOOLS: ToolItem[] = [
     id: "image-to-webp",
     title: "Image → WebP",
     desc: "Compress and convert images to WebP instantly in your browser.",
+    category: "Image & PDF",
   },
   {
     id: "qr-generator",
     title: "QR Generator",
     desc: "Create customized, high-resolution scannable QR codes in seconds.",
+    category: "Design",
   },
   {
     id: "gradient-mesh",
     title: "CSS Mesh Gradient",
     desc: "Design beautiful multi-point mesh gradients and copy pure CSS.",
+    category: "Design",
   },
   {
     id: "jpg-to-pdf",
     title: "JPG → PDF",
     desc: "Convert images into share-ready PDF files instantly in your browser.",
+    category: "Image & PDF",
   },
   {
     id: "youtube-mp3",
     title: "YouTube → MP3",
     desc: "Extract and download audio from any YouTube video as an MP3 file.",
+    category: "Developer",
   },
+];
+
+const ALL_TOOLS: ToolItem[] = [
+  ...TOOLS,
+  ...NEW_TOOLS.map((tool) => ({
+    id: tool.slug,
+    title: tool.name,
+    desc: tool.short,
+    category: tool.category,
+  })),
 ];
 
 /**
@@ -51,6 +83,12 @@ const TOOLS: ToolItem[] = [
 export default function Toolbox() {
   const [activeTool, setActiveTool] = useState<string | null>(null);
   const [isSuggestOpen, setIsSuggestOpen] = useState(false);
+  const [category, setCategory] = useState<"All" | ToolCategory>("All");
+
+  const visibleTools =
+    category === "All"
+      ? ALL_TOOLS
+      : ALL_TOOLS.filter((tool) => tool.category === category);
 
   const scrollToTopOfTools = () => {
     document.getElementById("tools")?.scrollIntoView({
@@ -99,6 +137,42 @@ export default function Toolbox() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M14 2v6h6M9 15h6" />
           </svg>
         );
+      case "image-converter":
+      case "heic-to-jpg":
+        return <ImageIcon className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "image-resizer":
+        return <Shrink className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "pdf-merge":
+        return <Layers className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "pdf-split":
+        return <Scissors className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "pdf-to-jpg":
+        return <FileImage className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "base64":
+      case "json-formatter":
+        return <Braces className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "hash-generator":
+        return <Hash className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "generators":
+        return <KeyRound className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "qr-scanner":
+        return <QrCode className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "jwt-decoder":
+        return <Code2 className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "diff-checker":
+        return <GitCompare className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "regex-tester":
+        return <Regex className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "css-generators":
+        return <Palette className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "color-tools":
+        return <Contrast className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "unit-converter":
+        return <Ruler className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "timestamp-converter":
+        return <Clock className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
+      case "text-tools":
+        return <Type className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />;
       default:
         return (
           <svg className="w-6 h-6 transition-transform duration-500 group-hover:scale-110" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -123,11 +197,7 @@ export default function Toolbox() {
             Back to Tools
           </button>
           <div className="animate-scale-in">
-            {activeTool === "image-to-webp" && <ImageToWebp />}
-            {activeTool === "qr-generator" && <QrGenerator />}
-            {activeTool === "gradient-mesh" && <GradientMesh />}
-            {activeTool === "youtube-mp3" && <YoutubeMp3 />}
-            {activeTool === "jpg-to-pdf" && <JpgToPdf />}
+            <ToolRenderer slug={activeTool} />
           </div>
         </div>
       ) : (
@@ -140,12 +210,33 @@ export default function Toolbox() {
               Explore Tools
             </h2>
             <div className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-3xl">
-              Scene illa, pure speed! Everything runs privately in your browser.
+              No servers, just pure speed. Everything runs privately in your browser.
             </div>
           </div>
 
+          <div className="mb-6 flex flex-wrap gap-2">
+            {(["All", ...TOOL_CATEGORIES] as const).map((item) => (
+              <button
+                key={item}
+                onClick={() => setCategory(item)}
+                className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  category === item
+                    ? "border-accent bg-accent text-white"
+                    : "border-border bg-warm-white text-ink-muted hover:border-accent hover:text-accent"
+                }`}
+              >
+                {item}
+                {item !== "All" && (
+                  <span className="ml-1.5 opacity-70">
+                    {ALL_TOOLS.filter((tool) => tool.category === item).length}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-            {TOOLS.map((t, index) => {
+            {visibleTools.map((t, index) => {
               const isYoutube = t.id === "youtube-mp3";
               return (
                 <div

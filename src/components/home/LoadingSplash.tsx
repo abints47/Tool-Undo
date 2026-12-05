@@ -2,15 +2,19 @@
 
 import React, { useState, useEffect } from "react";
 
-/* ── Custom 5-second Funky Loading Screen (client overlay island) ── */
+/* ── Custom Funky Loading Screen (client overlay island) ── */
+const SPLASH_DURATION_MS = 1500;
+const PHRASE_ROTATE_MS = 600;
+const PROGRESS_TICK_MS = SPLASH_DURATION_MS / 100;
+
 export default function LoadingSplash() {
   const funkyPhrases = [
-    "Welcome To Undo-Universe! 🌌",
-    "Oru chaya kudikkunna time-il sambavam set aakkam! ☕",
-    "No lag, no scene, pure browser rocket speed! 🚀",
-    "Server scene illa machane, full browser kalip vibes! ⚡",
-    "URL kodukku, color maattu, direct scan cheythu polikku! 🎨",
-    "Scene aakkalle, tool-Undo! → 🔥",
+    "Welcome to the Undo-Universe! 🌌",
+    "Grab a coffee while we set things up! ☕",
+    "No lag, no servers, pure browser rocket speed! 🚀",
+    "Zero server round-trips, full browser performance! ⚡",
+    "Paste a URL, pick a color, scan it instantly! 🎨",
+    "No fuss, just ToolUndo! → 🔥",
   ];
 
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -20,7 +24,7 @@ export default function LoadingSplash() {
   useEffect(() => {
     const phraseInterval = setInterval(() => {
       setPhraseIndex((prev) => (prev + 1) % funkyPhrases.length);
-    }, 1000);
+    }, PHRASE_ROTATE_MS);
 
     const progressInterval = setInterval(() => {
       setProgress((prev) => {
@@ -30,12 +34,11 @@ export default function LoadingSplash() {
         }
         return prev + 1;
       });
-    }, 50);
+    }, PROGRESS_TICK_MS);
 
-    // 5-second initial loading timer
     const timer = setTimeout(() => {
       setVisible(false);
-    }, 5000);
+    }, SPLASH_DURATION_MS);
 
     return () => {
       clearInterval(phraseInterval);
@@ -48,7 +51,7 @@ export default function LoadingSplash() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-warm-white/95 backdrop-blur-md px-6 text-center select-none overflow-hidden">
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-warm-white px-6 text-center select-none overflow-hidden">
       {/* Background Animated Tool Icons positioned on absolute left and right */}
       <div className="absolute inset-0 pointer-events-none opacity-10 flex justify-between px-6 sm:px-12 items-center">
         <div className="flex flex-col gap-32">
